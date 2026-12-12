@@ -1,6 +1,13 @@
-import { I18nManager } from 'react-native'
+import { I18nManager, View } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
+import { useFonts } from 'expo-font'
+import { Alexandria_600SemiBold, Alexandria_700Bold } from '@expo-google-fonts/alexandria'
+import {
+  IBMPlexSansArabic_400Regular,
+  IBMPlexSansArabic_500Medium,
+  IBMPlexSansArabic_600SemiBold,
+} from '@expo-google-fonts/ibm-plex-sans-arabic'
 import RootNavigation from './src/navigation'
 import { colors } from './src/ui'
 
@@ -12,6 +19,14 @@ if (!I18nManager.isRTL) {
 }
 
 export default function App() {
+  const [fontsLoaded] = useFonts({
+    Alexandria_600SemiBold,
+    Alexandria_700Bold,
+    IBMPlexSansArabic_400Regular,
+    IBMPlexSansArabic_500Medium,
+    IBMPlexSansArabic_600SemiBold,
+  })
+  if (!fontsLoaded) return <View style={{ flex: 1, backgroundColor: colors.bg }} />
   return (
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>

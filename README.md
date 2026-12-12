@@ -10,7 +10,7 @@ The app is in Arabic and right-to-left. RTL turns on the first time the app star
 ## Run locally
 
 ```bash
-cp .env.example .env    # set EXPO_PUBLIC_API_URL to your computer's LAN IP, e.g. http://192.168.1.10:8080/api/v1
+cp .env.example .env    # set EXPO_PUBLIC_API_URL and EXPO_PUBLIC_WEB_URL to your computer's LAN IP
 npm install
 npx expo start          # scan the QR with Expo Go, or press a / i for an emulator
 ```
@@ -36,5 +36,8 @@ src/api.js                API client, secure token storage, token refresh
 src/navigation.jsx        switches between sign-in, resident and guard screens
 src/strings.js            Arabic strings and error messages
 src/ui.jsx                shared components and colours
-src/screens/              Email, Code, GuardLogin, Home (resident: pass placeholder + my units), GuardHome
+src/screens/              Email, Code, GuardLogin, Home (live QR pass + my units), Invitations, Dues,
+                          GuardHome (gate choice + camera scanner), GuardLookup (manual entry)
 ```
+
+The guard scanner needs a real phone camera, so it doesn't work in the browser preview. Everything else does.

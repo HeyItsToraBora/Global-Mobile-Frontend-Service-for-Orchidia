@@ -1,0 +1,11 @@
+# Browser preview of the mobile app, for a quick look without a phone. Used by the root docker-compose.yml.
+# The web-only packages are added inside the image, so package.json in the repo stays phone-only.
+FROM node:22-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm install --no-save react-dom@19.3.0 react-native-web@^0.21.4 @expo/metro-runtime@~58.0.19
+ENV EXPO_PUBLIC_API_URL=http://localhost:8080/api/v1 EXPO_PUBLIC_WEB_URL=http://localhost:5173 CI=1
+EXPOSE 8081
+CMD ["npx", "expo", "start", "--web", "--port", "8081"]

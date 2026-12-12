@@ -9,10 +9,15 @@ import EmailScreen from './screens/EmailScreen'
 import CodeScreen from './screens/CodeScreen'
 import GuardLoginScreen from './screens/GuardLoginScreen'
 import HomeScreen from './screens/HomeScreen'
+import InvitationsScreen from './screens/InvitationsScreen'
+import DuesScreen from './screens/DuesScreen'
 import GuardHomeScreen from './screens/GuardHomeScreen'
+import GuardLookupScreen from './screens/GuardLookupScreen'
 
-const Auth = createNativeStackNavigator()
+const Stack = createNativeStackNavigator()
 const RESIDENT_ROLES = ['owner', 'family', 'tenant']
+
+const header = { headerShadowVisible: false, headerStyle: { backgroundColor: colors.bg }, headerTitle: '', headerBackTitle: t.back }
 
 export default function RootNavigation() {
   const [ready, setReady] = useState(false)
@@ -34,18 +39,31 @@ export default function RootNavigation() {
     )
   }
 
+  const role = session?.user.role
   return (
     <NavigationContainer>
-      {session?.user.role === 'guard' ? (
-        <GuardHomeScreen user={session.user} />
-      ) : session && RESIDENT_ROLES.includes(session.user.role) ? (
-        <HomeScreen user={session.user} />
+      {role === 'guard' ? (
+        <Stack.Navigator key="guard" screenOptions={header}>
+          <Stack.Screen
+            name="Scanner"
+            component={GuardHomeScreen}
+            initialParams={{ user: session.user }}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen name="Lookup" component={GuardLookupScreen} options={{ title: t.manualLookup }} />
+        </Stack.Navigator>
+      ) : session && RESIDENT_ROLES.includes(role) ? (
+        <Stack.Navigator key="resident" screenOptions={header}>
+          <Stack.Screen name="Home" component={HomeScreen} initialParams={{ user: session.user }} options={{ headerShown: false }} />
+          <Stack.Screen name="Invitations" component={InvitationsScreen} />
+          <Stack.Screen name="Dues" component={DuesScreen} />
+        </Stack.Navigator>
       ) : (
-        <Auth.Navigator screenOptions={{ headerShadowVisible: false, headerStyle: { backgroundColor: colors.bg }, headerTitle: '' }}>
-          <Auth.Screen name="Email" component={EmailScreen} options={{ headerShown: false }} />
-          <Auth.Screen name="Code" component={CodeScreen} />
-          <Auth.Screen name="GuardLogin" component={GuardLoginScreen} options={{ title: t.guardTitle }} />
-        </Auth.Navigator>
+        <Stack.Navigator key="auth" screenOptions={header}>
+          <Stack.Screen name="Email" component={EmailScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="Code" component={CodeScreen} />
+          <Stack.Screen name="GuardLogin" component={GuardLoginScreen} options={{ title: t.guardTitle }} />
+        </Stack.Navigator>
       )}
     </NavigationContainer>
   )

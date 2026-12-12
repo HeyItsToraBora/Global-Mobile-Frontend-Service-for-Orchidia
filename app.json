@@ -24,7 +24,16 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-web-browser",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "يحتاج تطبيق أوركيديا الكاميرا لمسح أكواد الدخول عند البوابة.",
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-font"
     ],
     "scheme": "orchidia",
     "extra": {

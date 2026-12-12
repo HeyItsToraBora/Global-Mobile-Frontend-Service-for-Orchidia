@@ -132,3 +132,21 @@ export async function logout() {
 export function myUnits() {
   return api('GET', '/me/units').then((r) => r.items)
 }
+
+// Public web address of the admin portal; guest links open its /g/<token> page.
+export const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL ?? 'http://localhost:5173'
+
+// ---- Resident ----
+export const myPass = () => api('GET', '/me/pass')
+export const myInvitations = () => api('GET', '/me/invitations').then((r) => r.items)
+export const createInvitation = (body) => api('POST', '/me/invitations', body)
+export const revokeInvitation = (id) => api('DELETE', `/me/invitations/${id}`)
+export const myInvoices = () => api('GET', '/me/invoices')
+export const payInvoice = (id) => api('POST', `/me/invoices/${id}/pay`)
+export const guestLink = (token) => `${WEB_URL}/g/${token}`
+
+// ---- Guard ----
+export const gates = () => api('GET', '/gates').then((r) => r.items)
+export const scanCode = (code, gateId) => api('POST', '/scans', { code, gate_id: gateId })
+export const lookupPeople = (q) => api('GET', `/guard/lookup?q=${encodeURIComponent(q)}`).then((r) => r.items)
+export const manualEntry = (body) => api('POST', '/scans/manual', body)

@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Text } from 'react-native'
 import { requestOtp, verifyOtp } from '../api'
 import { errorText, t } from '../strings'
-import { Button, ErrorText, Field, Muted, Screen, Title } from '../ui'
+import { Button, ErrorText, Field, Muted, Screen, Title, Text } from '../ui'
 
 const RESEND_SECONDS = 60
 

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { KeyboardAvoidingView, Platform } from 'react-native'
 import { requestOtp } from '../api'
 import { errorText, t } from '../strings'
-import { Brand, Button, ErrorText, Field, Muted, Screen, Title } from '../ui'
+import { Brand, Button, ErrorText, Field, Muted, Screen } from '../ui'
 
 export default function EmailScreen({ navigation }) {
   const [email, setEmail] = useState('')
@@ -27,8 +27,7 @@ export default function EmailScreen({ navigation }) {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen>
-        <Brand />
-        <Title>{t.appName}</Title>
+        <Brand size={40} />
         <Muted>{t.tagline}</Muted>
         <Field
           label={t.emailLabel}
